@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  _layouts/essay.html
+  A standalone, minimal layout for long-form posts.
+  It does NOT inherit al-folio's default layout, so none of the theme's
+  navbar, Bootstrap or MathJax is loaded on these pages.
+  Use it by putting `layout: essay` in a post's front matter.
+-->
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.first_name }} {{ site.last_name }}</title>
+  {%- if page.description %}
+  <meta name="description" content="{{ page.description | strip_html | escape }}">
+  {%- endif %}
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <link rel="stylesheet" href="{{ '/assets/css/essay.css' | relative_url }}">
+
+  <!-- Math: KaTeX renders \( \), \[ \] and $$ $$ (what kramdown outputs). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.essay'), {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    })"></script>
+
+  <!-- Turns ordinary Markdown footnotes into margin notes. -->
+  <script defer src="{{ '/assets/js/sidenotes.js' | relative_url }}"></script>
+</head>
+<body>
+  <header class="site-bar">
+    <a href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+  </header>
+
+  <main>
+    <article class="essay">
+      <header class="essay-header">
+        <h1>{{ page.title }}</h1>
+        {%- if page.description %}
+        <p class="essay-subtitle">{{ page.description }}</p>
+        {%- endif %}
+        <p class="essay-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+      </header>
+
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <a href="{{ '/' | relative_url }}">&larr; Back to homepage</a>
+  </footer>
+</body>
+</html>

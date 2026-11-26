@@ -1,0 +1,184 @@
+/*
+  assets/css/essay.css
+  Minimal long-form style: ET Book, a warm off-white page, one text column,
+  margin notes on wide screens. Inspired by Tufte CSS (MIT).
+
+  Most things you'd want to change are the variables in :root.
+*/
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "et-book";
+  src: url("../fonts/et-book/et-book-roman-line-figures.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "et-book";
+  src: url("../fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "et-book";
+  src: url("../fonts/et-book/et-book-bold-line-figures.woff") format("woff");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ---------- Knobs ---------- */
+:root {
+  --bg: #fffff8;          /* page background */
+  --ink: #111111;         /* body text */
+  --muted: #6b6b66;       /* dates, captions, notes */
+  --rule: #e4e2d8;        /* thin lines */
+  --accent: #8b1e1e;      /* links on hover, one deliberate colour */
+  --code-bg: #f4f2ea;
+
+  --serif: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text: 38rem;          /* width of the text column (~65 characters) */
+  --note: 15rem;          /* width of margin notes */
+  --gap: 2.5rem;          /* space between text and notes */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614; --ink: #e8e6df; --muted: #9a988f;
+    --rule: #33322e; --accent: #e08a7a; --code-bg: #22211e;
+  }
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+main, .site-bar, .site-foot {
+  max-width: var(--text);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.25rem;
+}
+
+/* On wide screens, shift the column left so the notes fit on the right. */
+@media (min-width: 1100px) {
+  main, .site-bar, .site-foot {
+    box-sizing: content-box;
+    margin-left: max(1.25rem, calc((100% - var(--text) - var(--gap) - var(--note)) / 2));
+  }
+}
+
+.site-bar {
+  display: flex; justify-content: space-between;
+  padding-top: 1.5rem; padding-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+.site-foot { padding-top: 3rem; padding-bottom: 4rem; font-size: 1.05rem; }
+.site-bar a, .site-foot a { color: var(--muted); text-decoration: none; }
+.site-bar a:hover, .site-foot a:hover { color: var(--accent); }
+
+/* ---------- Title block ---------- */
+.essay-header { margin: 3rem 0 2.5rem; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
+}
+.essay-subtitle { font-style: italic; font-size: 1.5rem; line-height: 1.35; margin: 0 0 0.75rem; }
+.essay-meta { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* ---------- Body text ---------- */
+.essay h2 { font-weight: 400; font-style: italic; font-size: 1.9rem; line-height: 1.2; margin: 2.8rem 0 0.8rem; }
+.essay h3 { font-weight: 400; font-style: italic; font-size: 1.45rem; margin: 2rem 0 0.5rem; }
+.essay p, .essay ul, .essay ol { margin: 0 0 1.2rem; }
+.essay li { margin-bottom: 0.3rem; }
+.essay a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.essay a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.essay blockquote {
+  margin: 1.5rem 0; padding-left: 1.2rem;
+  border-left: 2px solid var(--rule); color: var(--muted); font-style: italic;
+}
+.essay hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+/* ---------- Margin notes (made from footnotes by sidenotes.js) ---------- */
+.sidenote-ref, .sidenote-number {
+  font-size: 0.7em; line-height: 0; vertical-align: super;
+}
+.sidenote-ref { padding-left: 0.1em; color: var(--accent); }
+.sidenote-number { color: var(--accent); margin-right: 0.15em; }
+
+/* Phones and tablets: an indented aside right under the line. */
+.sidenote {
+  display: block;
+  margin: 0.6rem 0 0.9rem 0.25rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--rule);
+  font-size: 1.02rem; line-height: 1.45; color: var(--muted);
+}
+.sidenote-para { display: block; }
+.sidenote-para + .sidenote-para { margin-top: 0.4rem; }
+
+/* Wide screens: float into the right margin, level with the reference. */
+@media (min-width: 1100px) {
+  .sidenote {
+    float: right; clear: right;
+    width: var(--note);
+    margin: 0.3rem calc(-1 * (var(--note) + var(--gap))) 1rem 0;
+    padding-left: 0; border-left: 0;
+  }
+}
+
+/* Margin notes without a number: <span class="marginnote">…</span> */
+.marginnote { display: block; font-size: 1.02rem; line-height: 1.45; color: var(--muted); margin: 0.4rem 0 1rem; }
+@media (min-width: 1100px) {
+  .marginnote { float: right; clear: right; width: var(--note); margin: 0.3rem calc(-1 * (var(--note) + var(--gap))) 1rem 0; }
+}
+
+/* ---------- Figures ---------- */
+.essay img, .essay svg, .essay video { max-width: 100%; height: auto; }
+.essay figure { margin: 2rem 0; }
+.essay figure img { display: block; width: 100%; }
+.essay figcaption { color: var(--muted); font-size: 1.02rem; line-height: 1.45; margin-top: 0.6rem; }
+/* Wide figure: <figure class="wide"> spans text column + margin on big screens. */
+@media (min-width: 1100px) {
+  .essay figure.wide { width: calc(var(--text) + var(--gap) + var(--note)); max-width: none; }
+}
+
+/* ---------- Math ---------- */
+.katex { font-size: 1.05em; }
+.katex-display { margin: 1.4rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+
+/* ---------- Code (kramdown + rouge output) ---------- */
+.essay code { font-family: var(--mono); font-size: 0.78em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+.essay pre {
+  font-family: var(--mono); font-size: 0.95rem; line-height: 1.5;
+  background: var(--code-bg); padding: 1rem 1.2rem; border-radius: 4px;
+  overflow-x: auto; margin: 1.5rem 0;
+}
+.essay pre code { background: none; padding: 0; font-size: inherit; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .ow { color: var(--accent); }
+.highlight .s, .highlight .s1, .highlight .s2 { color: #3d6b45; }
+.highlight .mi, .highlight .mf { color: #6a4c93; }
+@media (prefers-color-scheme: dark) {
+  .highlight .s, .highlight .s1, .highlight .s2 { color: #9cc59f; }
+  .highlight .mi, .highlight .mf { color: #c3a6e8; }
+}
+
+/* ---------- Tables ---------- */
+.essay table { border-collapse: collapse; margin: 1.5rem 0; font-size: 1.05rem; }
+.essay th, .essay td { padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.essay th { font-weight: 400; font-style: italic; }
