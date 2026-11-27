@@ -35,9 +35,11 @@
   --serif: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text: 38rem;          /* width of the text column (~65 characters) */
+  --text: 44rem;          /* width of the text column (~80 characters) */
   --note: 15rem;          /* width of margin notes */
   --gap: 2.5rem;          /* space between text and notes */
+  --toc: 13rem;           /* width of the side table of contents */
+  --toc-gap: 2.5rem;      /* space between contents and text */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,6 +73,13 @@ main, .site-bar, .site-foot {
   main, .site-bar, .site-foot {
     box-sizing: content-box;
     margin-left: max(1.25rem, calc((100% - var(--text) - var(--gap) - var(--note)) / 2));
+  }
+}
+
+/* Even wider, with a table of contents: make room for it on the left too. */
+@media (min-width: 1350px) {
+  body:has(.toc) :is(main, .site-bar, .site-foot) {
+    margin-left: calc((100% - var(--text) - var(--gap) - var(--note) + var(--toc) + var(--toc-gap)) / 2);
   }
 }
 
@@ -118,6 +127,7 @@ h1 {
   font-size: 0.7em; line-height: 0; vertical-align: super;
 }
 .sidenote-ref { padding-left: 0.1em; color: var(--accent); }
+.sidenote-ref a { color: inherit; text-decoration: none; }
 .sidenote-number { color: var(--accent); margin-right: 0.15em; }
 
 /* Phones and tablets: an indented aside right under the line. */
@@ -146,6 +156,79 @@ h1 {
 @media (min-width: 1100px) {
   .marginnote { float: right; clear: right; width: var(--note); margin: 0.3rem calc(-1 * (var(--note) + var(--gap))) 1rem 0; }
 }
+
+/* ---------- Table of contents (layout: essay, toc: true) ---------- */
+/* The rail runs the full height of the text, to the left of it, so the
+   list inside can stick to the top of the screen while you scroll. */
+.essay-body { position: relative; }
+.toc-rail { display: none; }
+@media (min-width: 1350px) {
+  .toc-rail {
+    display: block;
+    position: absolute; top: 0; bottom: 0;
+    right: calc(100% + var(--toc-gap));
+    width: var(--toc);
+  }
+}
+.toc {
+  position: sticky; top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto; scrollbar-width: none;
+  font-size: 1rem; line-height: 1.35;
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { padding-left: 0.9rem; margin-top: 0.4rem; }
+.toc li { margin: 0 0 0.55rem; }
+.toc .toc-h4, .toc .toc-h5, .toc .toc-h6 { display: none; }
+.toc a {
+  display: block;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--ink); }
+.toc a.is-active { color: var(--ink); }
+/* Bar that slides along the left edge to the active link (added by toc.js). */
+.toc-marker {
+  position: absolute; top: 0; left: 0;
+  width: 2px; margin-left: -0.5px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.toc.is-ready .toc-marker {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clicking a contents link glides to the heading and leaves a little room above it. */
+html:has(.toc) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.toc) { scroll-behavior: auto; }
+  .toc.is-ready .toc-marker { transition: none; }
+}
+.essay h2, .essay h3 { scroll-margin-top: 1.5rem; }
+
+/* ---------- Footnotes at the end (kramdown's list, kept by sidenotes.js) ---------- */
+.essay .footnotes {
+  clear: both;
+  margin-top: 3.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.05rem; line-height: 1.5; color: var(--muted);
+}
+.essay .footnotes::before {
+  content: "Notes";
+  display: block; margin-bottom: 0.8rem;
+  font-style: italic; font-size: 1.2rem; color: var(--ink);
+}
+.essay .footnotes ol { padding-left: 1.4rem; margin: 0; }
+.essay .footnotes li { margin-bottom: 0.6rem; scroll-margin-top: 1.5rem; }
+.essay .footnotes li p { margin: 0; }
+.essay .footnotes li:target { color: var(--ink); }
+.essay a.reversefootnote { text-decoration: none; color: var(--muted); padding-left: 0.2em; }
+.essay a.reversefootnote:hover { color: var(--accent); }
+.essay sup[id^="fnref"] { scroll-margin-top: 30vh; }
 
 /* ---------- Figures ---------- */
 .essay img, .essay svg, .essay video { max-width: 100%; height: auto; }

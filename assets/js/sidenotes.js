@@ -8,9 +8,10 @@
       [^1]: Bias correction divides by $$1-\beta^t$$.
 
   kramdown outputs a superscript link in the text plus a list of notes at
-  the bottom. This script copies each note next to its reference and removes
-  the list at the bottom. CSS then puts the note in the right margin on wide
-  screens and as an indented aside on phones.
+  the bottom. This script copies each note next to its reference and keeps
+  the list at the bottom as well, so the number in the text still jumps
+  there. CSS puts the copy in the right margin on wide screens and as an
+  indented aside on phones.
   Without JavaScript, readers just get normal footnotes at the bottom.
 
   Class names are written out in full ("sidenote", "sidenote-number",
@@ -50,13 +51,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var first = note.querySelector(".sidenote-para") || note;
     first.insertAdjacentHTML("afterbegin", '<span class="sidenote-number">' + number + "</span> ");
 
-    // Keep the number in the text, but stop it jumping to the bottom of the page.
-    var marker = document.createElement("sup");
-    marker.className = "sidenote-ref";
-    marker.textContent = number;
-    sup.replaceWith(marker);
-    marker.after(note);
+    // Keep the number in the text as a link to the note in the list at the bottom.
+    sup.classList.add("sidenote-ref");
+    sup.after(note);
   });
-
-  list.remove();
 });

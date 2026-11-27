@@ -35,6 +35,10 @@
 
   <!-- Turns ordinary Markdown footnotes into margin notes. -->
   <script defer src="{{ '/assets/js/sidenotes.js' | relative_url }}"></script>
+  {%- if page.toc %}
+  <!-- Highlights the section being read in the side table of contents. -->
+  <script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+  {%- endif %}
 </head>
 <body>
   <header class="site-bar">
@@ -52,7 +56,17 @@
         <p class="essay-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
       </header>
 
-      {{ content }}
+      <div class="essay-body">
+        {%- if page.toc %}
+        <!-- Side table of contents, shown on wide screens. Turn on with `toc: true`. -->
+        <div class="toc-rail">
+          <nav class="toc" aria-label="Table of contents">
+            {{ content | toc_only }}
+          </nav>
+        </div>
+        {%- endif %}
+        {{ content }}
+      </div>
     </article>
   </main>
 
