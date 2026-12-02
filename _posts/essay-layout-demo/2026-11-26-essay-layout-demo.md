@@ -84,7 +84,7 @@ the text to jump down to its note, and click the ↩ after the note to come back
 ## Citations
 
 Each post has its own bibliography: this one reads
-`_bibliography/essay-layout-demo.bib`. Citations show the authors and year and
+`references.bib`, in the same folder as the post. Citations show the authors and year and
 link straight to the paper, with the title appearing when you hover.
 
 Adam {% citep kingma2015adam %} keeps a diagonal second moment, while Shampoo
@@ -117,5 +117,5 @@ v = beta2 * v + (1 - beta2) * g**2   # second moment
 
 > A block quote looks like this.
 
-That's everything. Delete this file, and `_bibliography/essay-layout-demo.bib`,
+That's everything. Delete the `_posts/essay-layout-demo/` folder
 when you're done.

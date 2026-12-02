@@ -24,19 +24,11 @@ v_t &= \beta_2 \cdot v_{t-1} + (1 - \beta_2) \cdot g_t^2 \\
 \end{aligned}
 $$
 
-Inline math uses double dollar signs inside a sentence, like $$v_t$$ or
-$$\mathbb{E}[g g^\top]$$. kramdown turns these into inline math because they sit
-inside a paragraph. Put them on their own lines and they become a display equation:
 
-$$
-\begin{aligned}
-m_t &= \beta_1 m_{t-1} + (1-\beta_1)\, g_t \\
-v_t &= \beta_2 v_{t-1} + (1-\beta_2)\, g_t \odot g_t
-\end{aligned}
-$$
+## Comparing the Hessian, Gauss-Netwon, and Optimizer Moments
 
-Long equations scroll sideways on phones, so splitting them over lines with
-`aligned` (as above) reads better on small screens.
+In {% citep meterez2026quadratic %}, we compare the eigen spectra of the Hessian and Gauss Newton. Similarly, we want to understand how similar the moment matrices are in optimziers in terms of this.
+
 
 ## Margin notes
 
@@ -67,7 +59,7 @@ v = beta2 * v + (1 - beta2) * g**2   # second moment
 
 ## Citations
 
-Cite a paper from this post's own `_bibliography/optimizer-hessian.bib`. Adam
+Cite a paper from this post's own `references.bib` (in the same folder as the post). Adam
 {% citep kingma2015adam %} keeps a diagonal second moment, while Shampoo keeps
 one per tensor dimension {% citep kingma2015adam, gupta2018shampoo %}. As
 {% citet gupta2018shampoo %} show, the link goes straight to the paper.

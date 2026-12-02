@@ -4,9 +4,12 @@
 #   {% citep kingma2015adam, gupta2018shampoo %} -> (Kingma & Ba, 2015; Gupta et al., 2018)
 #   {% citet kingma2015adam %}                 -> Kingma & Ba (2015)
 #
-# Each post has its own bibliography, read from _bibliography/<post slug>.bib
-# (for 2026-11-26-optimizer-hessian.md that is _bibliography/optimizer-hessian.bib).
-# Set `bib: some-other-name` in the front matter to use a different file.
+# Each post lives in its own folder with its bibliography beside it:
+#
+#   _posts/optimizer-hessian/2026-11-26-optimizer-hessian.md
+#   _posts/optimizer-hessian/references.bib
+#
+# Set `bib: other.bib` in the front matter to use a different file in that folder.
 #
 # The link goes to the entry's `url`, else its `doi`, else its arXiv `eprint`.
 # An unknown key shows up as "(?key)" in the page and a warning in the build log.
@@ -17,11 +20,15 @@ module Jekyll
 
     @cache = {}
 
+    def self.path(site, page)
+      return nil unless page['path']
+      folder = File.dirname(File.expand_path(page['path'], site.source))
+      File.join(folder, page['bib'] || 'references.bib')
+    end
+
     def self.bibliography(site, page)
-      name = page['bib'] || page['slug']
-      return nil unless name
-      path = File.join(site.source, '_bibliography', "#{name.to_s.sub(/\.bib\z/, '')}.bib")
-      return nil unless File.exist?(path)
+      path = path(site, page)
+      return nil unless path && File.exist?(path)
 
       mtime = File.mtime(path)
       cached = @cache[path]
@@ -69,8 +76,8 @@ module Jekyll
         parts = @keys.map do |key|
           entry = bib && bib[key]
           unless entry
-            Jekyll.logger.warn 'Citations:', "no entry '#{key}' for #{page['path']} " \
-              "(looked in _bibliography/#{page['bib'] || page['slug']}.bib)"
+            looked = Citations.path(site, page).to_s.delete_prefix("#{site.source}/")
+            Jekyll.logger.warn 'Citations:', "no entry '#{key}' for #{page['path']} (looked in #{looked})"
             next "?#{key}"
           end
           who = CGI.escapeHTML(Citations.authors(entry))
